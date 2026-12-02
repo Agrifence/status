@@ -1,0 +1,50 @@
+# Agrifence — status
+
+Página de status dos sistemas da Agrifence, um HTML só (`index.html`), sem backend e sem build,
+publicada pelo GitHub Pages: https://agrifence.github.io/status/
+
+O navegador de quem abre a página chama direto o endpoint de saúde de cada serviço (`/health`,
+`/ready`), definido no contrato de serviço (`docs/SERVICE_CONTRACT.md` em
+`Agrifence/infrastructure`). Esses endpoints mandam `Access-Control-Allow-Origin: *`, por isso a página
+consegue ler o código de resposta.
+
+| URL | O que mostra |
+|---|---|
+| `/status/` | só o que interessa a cliente (App, AgriManager, API, Imagens, Site) |
+| `/status/?page=equipe` | todos os sistemas, com a versão no ar |
+| `&embed=1` | modo compacto para `<iframe>` nos sistemas da equipe |
+| `&interval=30` | segundos entre verificações (15 a 600, padrão 60) |
+
+Estados: **Operando** (2xx), **Instável** (`/ready` com 503 e o nome da dependência que caiu, ou
+resposta acima de 3 s), **Fora do ar** (outro código, sem resposta em 8 s ou inacessível).
+
+## Encaixar em outro sistema
+
+```html
+<iframe src="https://agrifence.github.io/status/?page=equipe&embed=1"
+        style="width:100%;height:640px;border:0" title="Status Agrifence"></iframe>
+```
+
+No modo `embed`, a página manda o resultado de cada rodada para a janela que a contém:
+
+```js
+window.addEventListener('message', (e) => {
+  if (e.origin !== 'https://agrifence.github.io' || e.data?.type !== 'agrifence-status') return;
+  console.log(e.data.overall, e.data.services); // overall: ok | warn | down
+});
+```
+
+## O que esta página não faz
+
+- **Não alerta ninguém:** só verifica enquanto alguém está com ela aberta. Os alertas, inclusive
+  fora do horário, são do Uptime Kuma.
+- **Não mostra backups e jobs agendados** (dump do banco, pgBackRest, espelho do MinIO,
+  certificados): eles não têm URL. Quem acompanha esses jobs são os monitores Push do Kuma
+  (`docs/PUSH_MONITORS.md` em `Agrifence/infrastructure`).
+- As barras mostram só as verificações feitas naquele navegador (ficam no `localStorage`).
+
+## Adicionar um serviço
+
+Uma linha em `SERVICES`, no `index.html`. Use `public: true` para aparecer na página pública. O
+serviço precisa responder o `/health` (ou `/ready`) com `Access-Control-Allow-Origin`. Nos vhosts do
+nginx de prod isso é feito pelo Ansible (`Agrifence/infrastructure`).
