@@ -8,12 +8,14 @@ O navegador de quem abre a página chama direto o endpoint de saúde de cada ser
 `Agrifence/infrastructure`). Esses endpoints mandam `Access-Control-Allow-Origin: *`, por isso a página
 consegue ler o código de resposta.
 
-| URL | O que mostra |
+Uma página só, com todos os sistemas em seções: **Plataforma** (o que os clientes usam) no topo,
+depois Infraestrutura, Ferramentas da equipe e Outros sites. O visual segue o de agrifence.com.br
+(paleta clara e escura, Inter, logo), com o mesmo botão de tema.
+
+| Parâmetro | Efeito |
 |---|---|
-| `/status/` | só o que interessa a cliente (App, AgriManager, API, Imagens, Site) |
-| `/status/?page=equipe` | todos os sistemas, com a versão no ar |
-| `&embed=1` | modo compacto para `<iframe>` nos sistemas da equipe |
-| `&interval=30` | segundos entre verificações (15 a 600, padrão 60) |
+| `?embed=1` | modo compacto para `<iframe>` nos sistemas da equipe |
+| `?interval=30` | segundos entre verificações (15 a 600, padrão 60) |
 
 Estados: **Operando** (2xx), **Instável** (`/ready` com 503 e o nome da dependência que caiu, ou
 resposta acima de 3 s), **Fora do ar** (outro código, sem resposta em 8 s ou inacessível).
@@ -21,7 +23,7 @@ resposta acima de 3 s), **Fora do ar** (outro código, sem resposta em 8 s ou in
 ## Encaixar em outro sistema
 
 ```html
-<iframe src="https://agrifence.github.io/status/?page=equipe&embed=1"
+<iframe src="https://agrifence.github.io/status/?embed=1"
         style="width:100%;height:640px;border:0" title="Status Agrifence"></iframe>
 ```
 
@@ -45,6 +47,6 @@ window.addEventListener('message', (e) => {
 
 ## Adicionar um serviço
 
-Uma linha em `SERVICES`, no `index.html`. Use `public: true` para aparecer na página pública. O
+Uma linha em `SERVICES`, no `index.html`, com o `group` da seção. O
 serviço precisa responder o `/health` (ou `/ready`) com `Access-Control-Allow-Origin`. Nos vhosts do
 nginx de prod isso é feito pelo Ansible (`Agrifence/infrastructure`).
