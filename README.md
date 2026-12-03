@@ -22,7 +22,7 @@ resposta acima de 3 s), **Fora do ar** (outro código, sem resposta em 8 s ou in
 
 ## Histórico
 
-`/historico/` (https://status.agrifence.com.br/historico/, link discreto no topo e no rodapé) leva à página
+`/historico/` (https://status.agrifence.com.br/historico/, link no rodapé) leva à página
 de status do Uptime Kuma, que testa 24 h por dia e guarda o histórico, inclusive dos jobs agendados
 (backups). É só um redirecionamento: o Kuma está numa VPS provisória, sem domínio nem HTTPS, e o
 navegador não deixa uma página HTTPS ler dados de um endereço `http://`. Quando o Kuma mudar de
