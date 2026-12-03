@@ -20,6 +20,14 @@ depois Infraestrutura, Ferramentas da equipe e Outros sites. O visual segue o de
 Estados: **Operando** (2xx), **Instável** (`/ready` com 503 e o nome da dependência que caiu, ou
 resposta acima de 3 s), **Fora do ar** (outro código, sem resposta em 8 s ou inacessível).
 
+## Histórico
+
+`/historico/` (https://status.agrifence.com.br/historico/, link discreto no topo e no rodapé) leva à página
+de status do Uptime Kuma, que testa 24 h por dia e guarda o histórico, inclusive dos jobs agendados
+(backups). É só um redirecionamento: o Kuma está numa VPS provisória, sem domínio nem HTTPS, e o
+navegador não deixa uma página HTTPS ler dados de um endereço `http://`. Quando o Kuma mudar de
+lugar, troque a URL em `historico/index.html`.
+
 ## Encaixar em outro sistema
 
 ```html
