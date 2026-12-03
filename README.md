@@ -1,7 +1,7 @@
 # Agrifence — status
 
 Página de status dos sistemas da Agrifence, um HTML só (`index.html`), sem backend e sem build,
-publicada pelo GitHub Pages: https://agrifence.github.io/status/
+publicada pelo GitHub Pages em https://status.agrifence.com.br/ (domínio verificado na organização; `agrifence.github.io/status` redireciona para ele)
 
 O navegador de quem abre a página chama direto o endpoint de saúde de cada serviço (`/health`,
 `/ready`), definido no contrato de serviço (`docs/SERVICE_CONTRACT.md` em
@@ -23,7 +23,7 @@ resposta acima de 3 s), **Fora do ar** (outro código, sem resposta em 8 s ou in
 ## Encaixar em outro sistema
 
 ```html
-<iframe src="https://agrifence.github.io/status/?embed=1"
+<iframe src="https://status.agrifence.com.br/?embed=1"
         style="width:100%;height:640px;border:0" title="Status Agrifence"></iframe>
 ```
 
@@ -31,7 +31,7 @@ No modo `embed`, a página manda o resultado de cada rodada para a janela que a 
 
 ```js
 window.addEventListener('message', (e) => {
-  if (e.origin !== 'https://agrifence.github.io' || e.data?.type !== 'agrifence-status') return;
+  if (e.origin !== 'https://status.agrifence.com.br' || e.data?.type !== 'agrifence-status') return;
   console.log(e.data.overall, e.data.services); // overall: ok | warn | down
 });
 ```
