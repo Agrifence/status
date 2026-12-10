@@ -214,6 +214,8 @@ const SERVICES = [
     url: 'https://img.agrifence.com.br/minio/health/ready' },
   { group: 'plataforma', name: 'Site', desc: 'agrifence.com.br', kind: 'health', method: 'HEAD',
     url: 'https://agrifence.com.br/' },
+  { group: 'plataforma', name: 'Cotações', desc: 'praças e indicadores (Render)', kind: 'ready',
+    url: 'https://stocks.agrifence.com.br/ready', version: 'https://stocks.agrifence.com.br/health' },
 
   { group: 'infra', name: 'Identity', desc: 'login e contas (auth)', kind: 'ready',
     url: 'https://auth.agrifence.com.br/ready', version: 'https://auth.agrifence.com.br/health' },
